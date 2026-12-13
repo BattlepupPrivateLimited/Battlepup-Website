@@ -70,3 +70,36 @@ Full-screen hero carousel, flat tone-on-tone patterns (no gradients/stripes),
 consistent bottom-left headlines, minimal corporate copy (STUDIO/GAMES/CONTACT).
 Portrait 4:5 game cards with full-bleed art and overlaid text. Autoplay 6s,
 no pause button. Superseded only when a picked prototype replaces it.
+
+## v3 critique — do not repeat (user verdict, 2026-12-14)
+
+Prototype v3 (`prototype/v3.html`) is **parked**. Development on it stopped.
+Its files stay on disk as reference only. Apply these lessons:
+
+- **Links: no underline by default.** The header wordmark and nav links must
+  not be underlined. "Underline links" in the accessibility menu defaults OFF.
+- **Patterns must be all-encompassing.** Funky pattern motifs cover the whole
+  slide/card area edge to edge — not small corner clusters.
+- **Carousel timer:** manually switching slides must reset the autoplay
+  timer. The interval must be one consistent duration on every slide
+  (v3 felt too fast and uneven). No pause button; pause on hover/focus stays.
+- **No filler copy.** Never add invented explanatory text like "Every
+  Battlepup game starts with one idea…". Headings, one short flavour line,
+  done. If there is nothing real to say, say less.
+- **Card tints must match.** The two game cards use the same tint/background.
+- **Contact section:** the v3 emerald CTA band was judged ugly. Redesign or
+  drop it; do not carry it forward unchanged.
+- **No About section on the homepage.** (About still exists as its own page.)
+- **Footer: small and horizontal.** No sitemap columns. One compact bar:
+  copyright + Legal + Privacy links only. Copyright year is a `<span>` filled
+  with the current year via JS (`new Date().getFullYear()`), never hard-coded.
+
+## Next session — start here
+
+1. The user provides reference images in `docs/references/<name>/`
+   (one subfolder per reference, each with a README.md: source + notes).
+2. Run `/recreate <name>` (`.opencode/commands/recreate.md`).
+3. Follow the workflow above: analyze → 3 prototypes → serve on
+   `http://localhost:8000` in the browser tab → ask (pick / typed changes /
+   good enough?) → repeat with the picked prototype as base.
+4. Carry the v3 critique rules above into every prototype round.
