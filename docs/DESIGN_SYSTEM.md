@@ -1,6 +1,7 @@
 # Design system
 
-Status: direction settled, tokens not yet implemented (rebuild in progress).
+Status: implemented for the rebuild (Concept B "Quiet Studio", homepage prototype approved).
+Tokens live in `styles/base.css`, components in `styles/components.css`, page styles in `styles/pages.css`.
 
 ## Foundations
 
@@ -11,7 +12,7 @@ Status: direction settled, tokens not yet implemented (rebuild in progress).
 - cool neutral palette, one accent: deep emerald (green)
 - logo tan is not used in the palette; existing logo kept as-is
 
-## Tokens (to implement when the rebuild starts)
+## Tokens (implemented in `styles/base.css`)
 
 - color: background, surface, text, muted text, accent, border, focus ring
   (light and dark values; accent must meet WCAG AA contrast on both themes)
@@ -20,7 +21,7 @@ Status: direction settled, tokens not yet implemented (rebuild in progress).
 - radius and shadow values
 - motion easing and duration, respecting `prefers-reduced-motion`
 
-## Components (to implement when the rebuild starts)
+## Components (implemented in `styles/components.css`)
 
 - header/nav and footer
 - buttons and links

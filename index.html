@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battlepup — independent game studio</title>
+  <meta name="description" content="Battlepup is an independent game studio from India. Small team, focused games, finished ideas.">
+  <meta name="theme-color" content="#0C1210">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("battlepup-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script src="scripts/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-current="page">
+        <img class="logo-mark" src="assets/logos/logo-primary.svg" alt="">
+        <span>Battlepup</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/games.html">Games</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span aria-hidden="true" id="theme-toggle-icon">☾</span>
+      </button>
+
+      <a class="btn btn-primary header-cta" href="pages/contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-text">
+          <p class="eyebrow">Battlepup — independent game studio</p>
+          <h1 id="hero-heading">We make games people remember.</h1>
+          <p class="hero-sub">
+            Battlepup is a small independent studio building focused, characterful
+            games. We care about the moments players carry with them after the
+            controller is put down.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="pages/games.html">See our games</a>
+            <a class="btn btn-ghost" href="pages/about.html">About the studio</a>
+          </div>
+        </div>
+
+        <div class="art-placeholder hero-art" role="img"
+             aria-label="Artwork for our next game will appear here">
+          <span aria-hidden="true">Featured game art</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container featured-grid">
+        <div>
+          <h2 id="featured-heading">Next game</h2>
+          <p>
+            Our next game is in development. It starts, like everything we make,
+            with one idea we can describe in a sentence — then earns its scope
+            from there. Details will be announced here first.
+          </p>
+          <p class="platform">Platforms to be announced</p>
+          <a class="text-link" href="pages/games.html">Learn more →</a>
+        </div>
+
+        <div class="art-placeholder featured-art" role="img"
+             aria-label="Screenshot placeholder for our next game">
+          <span aria-hidden="true">Game screenshot placeholder</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="games-heading">
+      <div class="container">
+        <h2 id="games-heading">Our games</h2>
+        <p>
+          Every Battlepup game starts with a single idea we can describe in one
+          sentence, then earns its scope from there.
+        </p>
+
+        <div class="games-grid">
+          <article class="game-card">
+            <div class="art-placeholder game-card-art" role="img"
+                 aria-label="Artwork placeholder for our next game">
+              <span aria-hidden="true">Game art placeholder</span>
+            </div>
+            <div class="game-card-body">
+              <h3>Next game</h3>
+              <p>
+                Currently in development. We will share the title, platforms and
+                a first look when there is something worth showing.
+              </p>
+              <a class="text-link" href="pages/games.html">Learn more →</a>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="art-placeholder game-card-art" role="img"
+                 aria-label="Placeholder for future games">
+              <span aria-hidden="true">More coming</span>
+            </div>
+            <div class="game-card-body">
+              <h3>Future games</h3>
+              <p>
+                New projects will be announced here. Until then, the best way to
+                follow our work is to get in touch or check back soon.
+              </p>
+              <a class="text-link" href="pages/contact.html">Get in touch →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-peek">
+          <h2 id="about-heading">About Battlepup</h2>
+          <p>
+            We are a small team making games from India for players everywhere.
+            We would rather finish one idea well than chase ten, and we build in
+            the open wherever we can.
+          </p>
+          <a class="text-link" href="pages/about.html">More about the studio →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="principles-heading">
+      <div class="container">
+        <h2 id="principles-heading">How we work</h2>
+
+        <div class="principles-grid">
+          <div class="principle">
+            <h3>Small on purpose</h3>
+            <p>Short scopes, finished games. We would rather ship one complete idea than start five.</p>
+          </div>
+
+          <div class="principle">
+            <h3>Playable early</h3>
+            <p>If it is not fun in a rough build, more features will not save it. We test early and often.</p>
+          </div>
+
+          <div class="principle">
+            <h3>Kind to players</h3>
+            <p>No dark patterns, no pressure timers. Respecting your time is part of the design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel">
+          <h2 id="contact-heading">Let's make something people remember</h2>
+          <p>
+            Questions about our games, or interested in working with us?
+            We read every message and reply when we can.
+          </p>
+          <a class="btn btn-primary" href="pages/contact.html">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <nav aria-label="Studio">
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/games.html">Games</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Site">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/games.html">Games</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Legal">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="pages/legal.html">Legal</a></li>
+            <li><a href="pages/privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="copyright">© Battlepup OPC Private Limited</p>
+    </div>
+  </footer>
+</body>
+</html>

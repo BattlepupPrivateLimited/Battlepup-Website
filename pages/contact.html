@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Battlepup</title>
+  <meta name="description" content="Get in touch with Battlepup, an independent game studio. Email, phone and address.">
+  <meta name="theme-color" content="#0C1210">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("battlepup-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <script src="../scripts/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">
+        <img class="logo-mark" src="../assets/logos/logo-primary.svg" alt="">
+        <span>Battlepup</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span aria-hidden="true" id="theme-toggle-icon">☾</span>
+      </button>
+
+      <a class="btn btn-primary header-cta" href="#main">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-intro">
+        <p class="eyebrow">Contact</p>
+        <h1>Get in touch</h1>
+        <p>
+          Questions, feedback or ideas? Reach us through any of these.
+          We read every message and reply when we can.
+        </p>
+      </div>
+
+      <div class="contact-list">
+        <div class="contact-item">
+          <h2>Email</h2>
+          <p><a href="mailto:rishikesh.6017@gmail.com">rishikesh.6017@gmail.com</a></p>
+        </div>
+
+        <div class="contact-item">
+          <h2>Phone</h2>
+          <p><a href="tel:+919188739230">+91 91887 39230</a></p>
+        </div>
+
+        <div class="contact-item">
+          <h2>Address</h2>
+          <p>
+            Battlepup OPC Private Limited<br>
+            Top Floor, Souhrida Nagar – 107, Kavanad P.O,<br>
+            PIN 691003, Kollam, Kerala, India
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <nav aria-label="Studio">
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Site">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Legal">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="legal.html">Legal</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="copyright">© Battlepup OPC Private Limited</p>
+    </div>
+  </footer>
+</body>
+</html>

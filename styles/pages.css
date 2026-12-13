@@ -1,0 +1,165 @@
+/* Hero */
+.hero {
+  padding-block: clamp(80px, 12vw, 128px) clamp(64px, 9vw, 96px);
+  text-align: center;
+}
+
+.hero-text {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--accent-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  max-width: 60ch;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: clamp(48px, 7vw, 72px);
+}
+
+.hero-art {
+  max-width: 880px;
+  aspect-ratio: 16 / 10;
+  margin-inline: auto;
+}
+
+/* Featured game */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.featured-art { aspect-ratio: 4 / 3; }
+
+.page-featured { margin-top: 2.5rem; }
+
+/* About peek */
+.about-peek {
+  max-width: 60ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-peek p {
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* Principles */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.principle {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+
+.principle p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Contact CTA panel */
+.contact-panel {
+  max-width: 880px;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+  background: var(--surface-2);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.contact-panel p {
+  max-width: 56ch;
+  margin: 0 auto 1.75rem;
+  color: var(--muted);
+}
+
+/* Simple pages (About, Games, Contact) */
+.page-intro {
+  max-width: 68ch;
+  padding-top: clamp(64px, 10vw, 96px);
+}
+
+.page-intro p {
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 680px;
+  margin-top: 2.5rem;
+}
+
+.contact-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.contact-item h2 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.contact-item p { margin: 0; }
+
+/* Legal / privacy documents */
+.doc-page {
+  max-width: 72ch;
+  padding-block: clamp(56px, 9vw, 96px);
+}
+
+.doc-page h2 { margin-top: 2.5rem; }
+
+.doc-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.doc-page ul { padding-left: 1.25rem; }
+
+/* 404 */
+.not-found {
+  text-align: center;
+  padding-block: clamp(80px, 14vw, 160px);
+}
+
+.not-found p {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 767px) {
+  .featured-grid,
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art { aspect-ratio: 4 / 3; }
+}

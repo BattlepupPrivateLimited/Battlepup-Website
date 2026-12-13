@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Battlepup</title>
+  <meta name="description" content="This page does not exist. Head back home or browse our games.">
+  <meta name="theme-color" content="#0C1210">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("battlepup-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script src="scripts/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="assets/logos/logo-primary.svg" alt="">
+        <span>Battlepup</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/games.html">Games</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span aria-hidden="true" id="theme-toggle-icon">☾</span>
+      </button>
+
+      <a class="btn btn-primary header-cta" href="pages/contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container not-found">
+      <p class="eyebrow">404</p>
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist, or has moved.</p>
+      <a class="btn btn-primary" href="index.html">Back to home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <nav aria-label="Studio">
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/games.html">Games</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Site">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/games.html">Games</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Legal">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="pages/legal.html">Legal</a></li>
+            <li><a href="pages/privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="copyright">© Battlepup OPC Private Limited</p>
+    </div>
+  </footer>
+</body>
+</html>
