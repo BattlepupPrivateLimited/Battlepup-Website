@@ -5,7 +5,7 @@
 - JavaScript, vanilla (ES modules where useful)
 - GitHub Pages for hosting
 - Git and GitHub
-- Google Fonts (Archivo) - consider self-hosting for privacy and performance
+- Fonts, self-hosted: Outfit (display), Inter (body)
 
 No framework, bundler or package manager by default.
 

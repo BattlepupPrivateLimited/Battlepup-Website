@@ -23,4 +23,5 @@ Being rebuilt. The previous layout was `index.html` plus `pages/`, `styles/`,
 
 ## Decisions
 
-Architecture decisions are recorded as short notes here as they are made.
+See `DECISIONS.md` (summary) and `decisions/` (ADRs).
+Design direction: `DESIGN_SYSTEM.md`. Pages: `specs/site-pages.md`.
