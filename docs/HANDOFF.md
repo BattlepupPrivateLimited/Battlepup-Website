@@ -1,65 +1,94 @@
-# Handoff: recreate website styles from reference images
+# Handoff: build website prototypes from aesthetic reference images
 
-A complete prompt for a fresh session. Start with `/recreate <reference-name>`
+A complete prompt for a fresh session. Start with `/recreate <subfolder>`
 (see `.opencode/commands/recreate.md`) or point the agent at this file.
 
 ## Goal
 
-Turn reference images into a Battlepup website design: infer the style
-(layout, color, typography, patterns, motion, density), combine it into
-original prototypes, and iterate with the user until they say it is good enough.
+The images in `docs/references/<name>/` are **not websites**. They are
+aesthetic sources — art, photos, textures, screenshots, anything. For each
+subfolder the agent gleans that aesthetic and creates a website prototype
+(pages) expressing it, iterating with the user until good enough.
+
+Later, when the user asks, the agent combines the approved results from
+all subfolders into reusable components, and those components build the
+final production website.
 
 ## Inputs
 
-- Reference images: `docs/references/<reference-name>/` (png/jpg/webp/svg),
-  one subfolder per reference.
-- `docs/references/<reference-name>/README.md` — source URL and user notes
-  ("love the hero", "hate the nav"). Read it before analyzing.
+- Reference images: `docs/references/<name>/` (png/jpg/webp/svg),
+  one subfolder per aesthetic source.
+- `docs/references/<name>/README.md` — where the images came from and
+  user notes. Read it before analyzing.
 - Project constraints: `docs/VISION.md`, `docs/REQUIREMENTS.md`,
   `docs/ARCHITECTURE.md`, `docs/TECH_STACK.md`, `docs/CONVENTIONS.md`.
+- Approved prototypes from earlier subfolders in `prototype/`.
 
 ## Rules
 
-- One recreation at a time: finish one reference before starting the next.
-- Reference screenshots may be embedded in throwaway prototypes only.
+- One subfolder at a time: finish (or park) one before starting the next.
+- Reference images may be embedded in throwaway prototypes only.
   Production must use original assets — never copy logos, artwork,
   photos or trademarks from references.
 - Stay a static site: HTML/CSS/vanilla JS, no build step. Keep `CNAME`.
 - Accessibility is not optional: WCAG 2.2 AA targets, visible focus,
   `prefers-reduced-motion` respected, patterns decorative (`aria-hidden`)
   and never behind body text at unreadable contrast.
+- Follow the v3 critique rules below in every prototype.
 - Work on the current branch. Do not commit prototypes unless asked.
 
-## Workflow
+## Phase 1 — one website per subfolder
 
-1. **Analyze.** Read every image in the reference subfolder and its README.
-   Extract the style DNA:
-   - layout: grid, header/nav pattern, hero composition, section order
-   - color: background/surface/text/accent values (sample), light or dark
-   - typography: pairing, scale, weight, case, tracking
-   - patterns/texture: motifs, repetition, rhythm, density
-   - components: buttons, cards, links, controls (shapes, corners, states)
-   - motion: carousel/autoplay/transitions, hover effects
-   - density & mood: minimal/dense, corporate/playful, whitespace
-2. **Propose 3 prototypes.** Three genuinely different interpretations in
-   `prototype/<reference-name>-v<N>-<a|b|c>.html` (N = round number).
-   Keep every version; never overwrite silently. The picked prototype
-   becomes the base for the next round.
+1. **Analyze the aesthetic.** Read every image in the subfolder and its
+   README. Extract the aesthetic DNA:
+   - mood & character: playful/serious, minimal/dense, retro/modern
+   - color palette: sample background/surface/text/accent values, light/dark
+   - texture & pattern: motifs, repetition, grain, shapes (flat fills)
+   - typography feel: serif/sans, weight, case, scale, tracking
+   - composition: symmetry/asymmetry, whitespace, focal points, layering
+   - imagery style: illustration/photo/3D, treatment (crop, duotone, grain)
+   - motion feel: calm/bouncy/snappy — translated into CSS transitions
+2. **Build a website prototype for this subfolder** expressing the
+   aesthetic: `prototype/<name>-v<N>.html` (N = iteration round).
+   A full homepage at minimum: header, hero, games section, footer.
+   Keep every version; never overwrite silently. The approved version
+   of each subfolder is its final contribution to Phase 2.
 3. **Serve and show.** Run `python -m http.server 8000` from the repo root,
    open `http://localhost:8000/prototype/<file>.html` in the OpenCode
-   browser tab, screenshot each prototype, reload after every edit.
+   browser tab, screenshot it, reload after every edit.
 4. **Ask (MCQ via the question tool), every round:**
-   - Which prototype do you pick?
    - What specific changes? (user types specifics here)
-   - Is it good enough? If yes, stop and report. If no, loop to step 2
-     with the picked prototype as base plus the typed changes.
-5. **Repeat step 4 until the user says good enough.** Prototypes only —
-   do not convert to production until the user separately asks.
+   - Is it good enough for this subfolder? If yes, move to the next
+     subfolder. If no, loop to step 2 with the typed changes applied.
+5. **Repeat step 4 until the user says good enough** for that subfolder.
 
 Use the `designer`, `researcher` and `programmer` subagents: researcher
 gathers facts/principles, designer proposes directions, programmer builds.
 Use the `grilling` skill (OpenCode MCQ scheme) for design decisions;
 facts are the agent's job, decisions are the user's.
+
+## Phase 2 — combine into reusable components (user triggers this)
+
+Only when the user asks (e.g. `/combine`):
+
+1. Inventory the approved prototype from every subfolder.
+2. Extract reusable components from each: header/nav, hero, buttons,
+   game cards, section layouts, footer, menus — noting which subfolder's
+   aesthetic each component carries.
+3. Ask the user (MCQ) which component variants to keep, merge, or drop,
+   and how to reconcile conflicts (palette, type, density).
+4. Build a component library page (`prototype/components.html`) showing
+   every kept component in the unified style, tokenized (colors, type,
+   spacing as CSS variables).
+5. Iterate with the same ask-loop (typed changes / good enough?) as Phase 1.
+
+## Phase 3 — final production website (user triggers this)
+
+Only when the user asks: assemble the production pages
+(Home, About, Games, Contact, Legal, Privacy, 404) from the Phase 2
+components, replace the current site on this branch, update docs
+(`DESIGN_SYSTEM.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`),
+verify locally, then commit and push for the user to merge.
 
 ## Current settled direction (v3, for context)
 
@@ -96,10 +125,13 @@ Its files stay on disk as reference only. Apply these lessons:
 
 ## Next session — start here
 
-1. The user provides reference images in `docs/references/<name>/`
-   (one subfolder per reference, each with a README.md: source + notes).
+1. The user provides aesthetic images in `docs/references/<name>/`
+   (one subfolder per aesthetic source, each with a README.md: source + notes).
 2. Run `/recreate <name>` (`.opencode/commands/recreate.md`).
-3. Follow the workflow above: analyze → 3 prototypes → serve on
-   `http://localhost:8000` in the browser tab → ask (pick / typed changes /
-   good enough?) → repeat with the picked prototype as base.
-4. Carry the v3 critique rules above into every prototype round.
+3. Follow Phase 1: analyze the aesthetic → build a website prototype for
+   that subfolder → serve on `http://localhost:8000` in the browser tab →
+   ask (typed changes / good enough?) → repeat until good enough.
+4. Repeat for each subfolder. When the user asks, run Phase 2 (`/combine`)
+   to merge the approved per-subfolder results into reusable components,
+   then Phase 3 to build the final production site from them.
+5. Carry the v3 critique rules above into every prototype round.

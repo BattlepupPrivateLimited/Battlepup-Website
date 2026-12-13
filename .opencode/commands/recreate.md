@@ -1,10 +1,13 @@
 ---
-description: Recreate a website style from reference images in docs/references/
+description: Build a website prototype from one aesthetic-reference subfolder
 ---
-Follow `docs/HANDOFF.md` exactly. Reference to recreate: $ARGUMENTS
+Follow `docs/HANDOFF.md` Phase 1 exactly. Subfolder: $ARGUMENTS
 
-Analyze the images in `docs/references/$ARGUMENTS/` (and its README.md),
-extract the style DNA, build 3 prototypes in `prototype/`, serve them on
-`http://localhost:8000`, show them in the browser tab, then ask me (MCQ):
-which prototype, what specific changes, and is it good enough.
-Repeat with the picked prototype as base until I say good enough.
+The images in `docs/references/$ARGUMENTS/` are NOT websites — they are an
+aesthetic source. Read them plus that folder's README.md, glean the aesthetic
+(palette, mood, texture, typography feel, composition, motion feel), and build
+a website prototype expressing it at `prototype/$ARGUMENTS-v1.html`.
+Serve the repo root with `python -m http.server 8000`, show the prototype in
+the browser tab, then ask me (MCQ): what specific changes, and is it good
+enough for this subfolder? Repeat with my typed changes until I say yes.
+Apply the v3 critique rules in HANDOFF.md.
